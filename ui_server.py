@@ -20,7 +20,7 @@ TOKEN = secrets.token_hex(24)
 
 def validate(data):
     data.setdefault('scheme', 'v1')
-    if data['scheme'] not in ('v1', 'v2-h1', 'v2-h4', 'v2-min4'):
+    if data['scheme'] != 'v1':
         raise ValueError('Unknown scheme')
     if data.get('action') not in ('generate', 'detect', 'attack', 'smoke', 'experiment', 'benchmark'):
         raise ValueError('Unknown action')
